@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-3">My Books</h2>
+
+<form method="post" class="row g-3 mb-4">
+  <div class="col-auto">
+    <label for="isbn" class="col-form-label">ISBN:</label>
+  </div>
+  <div class="col-auto">
+    <input type="text" id="isbn" name="isbn" class="form-control" required>
+  </div>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-success">Add</button>
+  </div>
+</form>
+
+{% if books %}
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>ISBN</th>
+      <th>Title</th>
+      <th>Author</th>
+      <th>Pages</th>
+      <th>Rating</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for b in books %}
+    <tr>
+      <td>{{ b["isbn"] }}</td>
+      <td>{{ b["title"] }}</td>
+      <td>{{ b["author"] }}</td>
+      <td>{{ b["page_count"] }}</td>
+      <td>{{ b["average_rating"] }}</td>
+      <td>
+        <form method="post" action="{{ url_for('delete', book_id=b['id']) }}">
+          <button class="btn btn-danger btn-sm">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}
